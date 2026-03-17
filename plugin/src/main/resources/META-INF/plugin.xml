@@ -1,0 +1,20 @@
+<!-- ~/code/as-mcp-plugin/src/main/resources/META-INF/plugin.xml -->
+<idea-plugin>
+    <id>com.tencent.asmcp</id>
+    <name>AS MCP Server</name>
+    <version>1.0.0</version>
+    <vendor>tencent</vendor>
+    <description>Exposes Android Studio Fernflower decompiler via HTTP for MCP integration with Claude Code.</description>
+
+    <idea-version since-build="242" until-build="243.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- projectService 关闭时自动 dispose，管理 HTTP server 生命周期 -->
+        <projectService serviceImplementation="com.tencent.asmcp.AsHttpServerService"/>
+        <!-- StartupActivity 触发 AsHttpServerService 懒加载初始化 -->
+        <postStartupActivity implementation="com.tencent.asmcp.AsHttpServerStartupActivity"/>
+    </extensions>
+</idea-plugin>

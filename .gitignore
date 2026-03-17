@@ -1,0 +1,15 @@
+# IntelliJ Plugin
+plugin/build/
+plugin/.gradle/
+plugin/.idea/
+plugin/out/
+*.iml
+
+# Python
+server/__pycache__/
+server/*.pyc
+server/.venv/
+server/.env
+
+# OS
+.DS_Store
